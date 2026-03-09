@@ -1,0 +1,81 @@
+team:
+  name: MarTech Platform Team
+  mission: Provide governed, reusable marketing technology capabilities that improve
+    speed, trust, and measurement quality across product, CRM, analytics, privacy,
+    and paid media.
+  customers:
+  - Lifecycle Marketing
+  - Product Management
+  - Web Engineering
+  - Analytics Engineering
+  - Performance Marketing
+  - Privacy and Legal
+  slack_channel: '#martech-platform-support'
+  office_hours: Tuesdays and Thursdays, 2:00 PM - 3:00 PM CT
+  pager: martech-platform-oncall
+  timezone: America/Chicago
+principles:
+- Async by default for repeatable dependency work
+- Contract-first for cross-team interactions
+- Self-service where controls are mature
+- Meetings only for escalation, ambiguity, or conflict
+- Every shared interface has an owner, support path, and versioning policy
+services:
+- id: event-tracking
+  name: Event Tracking Contract Service
+  owner: Tracking Lead
+  consumers:
+  - Product
+  - Analytics
+  - CRM
+  - Performance Marketing
+  sle_response: 1 business day
+  sle_fulfillment: 3 business days for standard requests
+- id: audience-definitions
+  name: Audience Definition Service
+  owner: Audience Product Manager
+  consumers:
+  - CRM
+  - Paid Media
+  - Analytics
+  sle_response: 1 business day
+  sle_fulfillment: 5 business days for standard requests
+- id: consent-identity
+  name: Consent and Identity Service
+  owner: Privacy Platform Lead
+  consumers:
+  - Engineering
+  - CRM
+  - Legal
+  - Analytics
+  sle_response: same business day for compliance-impacting requests
+  sle_fulfillment: risk-based
+- id: experimentation
+  name: Experimentation Enablement
+  owner: Experimentation PM
+  consumers:
+  - Product
+  - CRM
+  - Growth
+  sle_response: 2 business days
+  sle_fulfillment: 5 business days
+- id: campaign-governance
+  name: Campaign Governance Service
+  owner: Campaign Operations Manager
+  consumers:
+  - Paid Media
+  - CRM
+  - Web
+  sle_response: 1 business day
+  sle_fulfillment: 2 business days
+escalation_rules:
+- Sev 1/2 incident
+- Legal or privacy ambiguity
+- Definition or ownership conflict
+- Decision required within 48 hours after stalled async review
+- New cross-domain capability without stable contract
+versioning:
+  policy: Semantic-like versioning for team interface
+  current_version: 1.0.0
+  breaking_change_notice_period: 30 calendar days
+  minor_change_notice_period: 7 calendar days
