@@ -34,6 +34,9 @@ It should answer five questions fast:
 - `changelog.md`  
   Material changes to the Team API and service contracts.
 
+- `setup-and-campaign-viewer-guide.md`  
+  Local clone/sync steps plus a responsive CSS/layout fix for the campaign viewer bookmarklet overlay.
+
 - `services/`  
   Detailed contracts for each reusable capability.
 
