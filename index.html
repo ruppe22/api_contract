@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MarTech Platform Team | Team API</title>
+  <meta name="description" content="Front door for the MarTech Platform Team. Browse services, understand standards, and submit the right request without hunting through docs.">
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #111831;
+      --panel-2: #16213f;
+      --text: #e8edf7;
+      --muted: #b6c2d9;
+      --line: #2a3559;
+      --accent: #7cc6ff;
+      --accent-2: #9ff3d2;
+      --shadow: 0 12px 32px rgba(0,0,0,.24);
+      --radius: 18px;
+      --max: 1120px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font: 16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top right, rgba(124,198,255,.16), transparent 26%),
+        radial-gradient(circle at top left, rgba(159,243,210,.10), transparent 18%),
+        var(--bg);
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(12px);
+      background: rgba(11,16,32,.72);
+      border-bottom: 1px solid rgba(255,255,255,.06);
+    }
+
+    .topbar .inner {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+    }
+
+    .brand {
+      font-weight: 700;
+      letter-spacing: .2px;
+    }
+
+    .nav {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .nav a {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .hero {
+      padding: 56px 0 28px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr .9fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .hero-card,
+    .panel {
+      background: linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.015));
+      border: 1px solid rgba(255,255,255,.07);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card { padding: 34px; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(124,198,255,.12);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .3px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 16px 0 10px;
+      font-size: clamp(34px, 5vw, 54px);
+      line-height: 1.02;
+      letter-spacing: -.03em;
+    }
+
+    .lede {
+      font-size: 18px;
+      color: var(--muted);
+      max-width: 62ch;
+      margin: 0;
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 24px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 0 18px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: linear-gradient(180deg, #8fd0ff, #67b9ff);
+      color: #08111f;
+    }
+
+    .btn-secondary {
+      background: rgba(255,255,255,.03);
+      color: var(--text);
+      border-color: rgba(255,255,255,.08);
+    }
+
+    .stat-panel {
+      padding: 24px;
+      display: grid;
+      gap: 14px;
+      align-content: start;
+    }
+
+    .stat {
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: rgba(255,255,255,.03);
+      border: 1px solid rgba(255,255,255,.06);
+    }
+
+    .stat .label {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: .3px;
+      margin-bottom: 4px;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 18px;
+    }
+
+    .section {
+      padding: 20px 0 10px;
+    }
+
+    .section h2 {
+      margin: 0 0 8px;
+      font-size: 28px;
+      letter-spacing: -.02em;
+    }
+
+    .section p.section-intro {
+      margin: 0 0 18px;
+      color: var(--muted);
+      max-width: 72ch;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap: 16px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.015));
+      border: 1px solid rgba(255,255,255,.07);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 18px;
+    }
+
+    .card p {
+      margin: 0 0 14px;
+      color: var(--muted);
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(159,243,210,.1);
+      color: var(--accent-2);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .2px;
+    }
+
+    .card-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .steps {
+      counter-reset: item;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap: 16px;
+    }
+
+    .step {
+      position: relative;
+      padding: 22px 20px 20px 20px;
+      background: linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.015));
+      border: 1px solid rgba(255,255,255,.07);
+      border-radius: 16px;
+    }
+
+    .step::before {
+      counter-increment: item;
+      content: counter(item);
+      display: inline-flex;
+      width: 34px;
+      height: 34px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      background: rgba(124,198,255,.14);
+      color: var(--accent);
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .step h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+    }
+
+    .step p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      border-spacing: 0;
+      overflow: hidden;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,.08);
+      background: rgba(255,255,255,.02);
+    }
+
+    th, td {
+      padding: 14px 16px;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid rgba(255,255,255,.06);
+    }
+
+    th {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: .3px;
+      color: var(--muted);
+      background: rgba(255,255,255,.025);
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    ul.clean {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+    }
+
+    ul.clean li + li { margin-top: 8px; }
+
+    .footer {
+      padding: 26px 0 48px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .footer-note {
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: rgba(255,255,255,.03);
+      border: 1px solid rgba(255,255,255,.06);
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .grid-3,
+      .grid-2,
+      .steps {
+        grid-template-columns: 1fr;
+      }
+
+      .topbar .inner {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap inner">
+      <div class="brand">MarTech Platform Team</div>
+      <nav class="nav" aria-label="Primary">
+        <a href="#services">Services</a>
+        <a href="#requests">Request something</a>
+        <a href="#how-it-works">How to work with us</a>
+        <a href="#docs">Docs</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="hero-grid">
+        <div class="hero-card">
+          <div class="eyebrow">Team API Front Door</div>
+          <h1>Work with MarTech without guessing who to ask.</h1>
+          <p class="lede">
+            This site is the front door for the MarTech Platform Team. Use it to understand what we own,
+            find the right standard, and submit the right request without chasing people through Slack or booking a meeting to ask what form to use.
+          </p>
+          <div class="actions">
+            <a class="btn btn-primary" href="request-intake.html">Start a request</a>
+            <a class="btn btn-secondary" href="service-catalog.html">Browse services</a>
+            <a class="btn btn-secondary" href="support.html">Get support</a>
+          </div>
+        </div>
+
+        <aside class="panel stat-panel" aria-label="Quick facts">
+          <div class="stat">
+            <span class="label">Best for</span>
+            <strong>Marketing, Product, Analytics, Engineering, Privacy</strong>
+          </div>
+          <div class="stat">
+            <span class="label">Default working style</span>
+            <strong>Async first for standard work</strong>
+          </div>
+          <div class="stat">
+            <span class="label">Use a live meeting only when</span>
+            <strong>There is ambiguity, conflict, compliance risk, or an active incident</strong>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <h2>What we help with</h2>
+      <p class="section-intro">
+        Start with the service that matches your problem. Each one includes what it supports, what it does not support, what you need to provide, and what to expect.
+      </p>
+      <div class="grid-3">
+        <article class="card">
+          <div class="meta"><span class="pill">Response: 1 business day</span></div>
+          <h3>Event tracking</h3>
+          <p>Define or change events, properties, validation rules, and tracking QA so reporting and attribution do not turn into forensic archaeology.</p>
+          <div class="card-links">
+            <a href="services/event-tracking.md">View contract</a>
+            <a href="templates/event-request-template.md">Submit request</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="meta"><span class="pill">Response: 1 business day</span></div>
+          <h3>Audience definitions</h3>
+          <p>Create canonical, reusable audiences with clear eligibility logic, refresh cadence, ownership, and approved destinations.</p>
+          <div class="card-links">
+            <a href="services/audience-definitions.md">View contract</a>
+            <a href="templates/audience-request-template.md">Submit request</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="meta"><span class="pill">Compliance-impacting: same day</span></div>
+          <h3>Consent and identity</h3>
+          <p>Understand approved identifier use, consent propagation, suppression rules, and when privacy review is required.</p>
+          <div class="card-links">
+            <a href="services/consent-identity.md">View contract</a>
+            <a href="support.md">Get support</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="meta"><span class="pill">Response: 2 business days</span></div>
+          <h3>Experimentation</h3>
+          <p>Standardize hypotheses, variants, exposure logging, success metrics, and readouts so tests can actually inform a decision.</p>
+          <div class="card-links">
+            <a href="services/experimentation.md">View contract</a>
+            <a href="templates/experiment-intake-template.md">Submit request</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="meta"><span class="pill">Response: 1 business day</span></div>
+          <h3>Campaign governance</h3>
+          <p>Use approved UTM and campaign metadata standards so performance reporting does not die in a swamp of invented naming conventions.</p>
+          <div class="card-links">
+            <a href="services/campaign-governance.md">View contract</a>
+            <a href="templates/exception-request-template.md">Request exception</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="meta"><span class="pill">Full catalog</span></div>
+          <h3>See everything in one place</h3>
+          <p>Open the full service catalog if you need owners, supported use cases, artifacts, and service levels across the whole team.</p>
+          <div class="card-links">
+            <a href="service-catalog.md">Open catalog</a>
+            <a href="team-api.yaml">Machine-readable profile</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="requests">
+      <h2>Most common requests</h2>
+      <p class="section-intro">
+        If you are in a rush, start here. Pick the thing you need, then go straight to the right template instead of improvising in chat and creating admin debt for everyone involved.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Need</th>
+            <th>Go to</th>
+            <th>Typical path</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Add a new event or change a schema</td>
+            <td><a href="templates/event-request-template.md">Event request template</a></td>
+            <td>Request → contract review → QA → launch</td>
+          </tr>
+          <tr>
+            <td>Create a reusable audience</td>
+            <td><a href="templates/audience-request-template.md">Audience request template</a></td>
+            <td>Request → definition review → activation mapping</td>
+          </tr>
+          <tr>
+            <td>Set up an experiment</td>
+            <td><a href="templates/experiment-intake-template.md">Experiment intake template</a></td>
+            <td>Hypothesis → metric review → exposure logging → launch</td>
+          </tr>
+          <tr>
+            <td>Ask for an exception or waiver</td>
+            <td><a href="templates/exception-request-template.md">Exception request template</a></td>
+            <td>Business case → risk review → approver signoff → expiration date</td>
+          </tr>
+          <tr>
+            <td>Understand the full intake model</td>
+            <td><a href="request-intake.md">Request intake guide</a></td>
+            <td>Read required fields, routing rules, and escalation criteria</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section" id="how-it-works">
+      <h2>How to work with us</h2>
+      <p class="section-intro">
+        The goal is simple: reduce friction for standard work and reserve meetings for the few situations where they are actually justified.
+      </p>
+      <div class="steps">
+        <div class="step">
+          <h3>Find the right service</h3>
+          <p>Start with the service catalog or the service cards above. If the problem repeats, it should have a contract, not a mystery owner.</p>
+        </div>
+        <div class="step">
+          <h3>Use the matching template</h3>
+          <p>Give us the fields we need the first time. Good requests move faster and generate fewer clarification loops.</p>
+        </div>
+        <div class="step">
+          <h3>Escalate only when it earns it</h3>
+          <p>Use live time for incidents, ambiguity, conflict, or compliance blockers. Everything else should stay in the documented path.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="docs">
+      <h2>Documentation and controls</h2>
+      <p class="section-intro">
+        If you need the underlying contract package, it is all here. This is the deeper layer for people who need service details, governance rules, support expectations, metrics, and examples.
+      </p>
+
+      <div class="grid-2">
+        <article class="card">
+          <h3>Core docs</h3>
+          <ul class="clean">
+            <li><a href="README.md">README</a></li>
+            <li><a href="service-catalog.md">Service catalog</a></li>
+            <li><a href="request-intake.md">Request intake</a></li>
+            <li><a href="governance.md">Governance</a></li>
+            <li><a href="support.md">Support</a></li>
+            <li><a href="changelog.md">Changelog</a></li>
+            <li><a href="team-api.yaml">Team API YAML</a></li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3>Examples and operating assets</h3>
+          <ul class="clean">
+            <li><a href="metrics/scorecard.md">Service scorecard</a></li>
+            <li><a href="examples/sample-event-contract.yaml">Sample event contract</a></li>
+            <li><a href="examples/sample-audience-contract.yaml">Sample audience contract</a></li>
+            <li><a href="services/event-tracking.md">Event tracking service</a></li>
+            <li><a href="services/audience-definitions.md">Audience definitions service</a></li>
+            <li><a href="services/consent-identity.md">Consent and identity service</a></li>
+            <li><a href="services/experimentation.md">Experimentation service</a></li>
+            <li><a href="services/campaign-governance.md">Campaign governance service</a></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>When to use a live meeting</h2>
+      <p class="section-intro">
+        Meetings are escalation tools, not plumbing. Use one only when the documented path is not enough.
+      </p>
+      <div class="grid-2">
+        <article class="card">
+          <h3>Use async by default</h3>
+          <ul class="clean">
+            <li>Standard event requests</li>
+            <li>Audience creation or changes</li>
+            <li>Experiment intake and review</li>
+            <li>Campaign tagging questions</li>
+            <li>Normal support and documentation requests</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3>Use a meeting when one of these is true</h3>
+          <ul class="clean">
+            <li>An active Sev 1 or Sev 2 incident exists</li>
+            <li>A legal or privacy interpretation is blocking launch</li>
+            <li>Two teams disagree on ownership or definition</li>
+            <li>A decision is needed inside 48 hours and async has stalled</li>
+            <li>A new cross-domain capability has no stable contract yet</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer wrap">
+    <div class="footer-note">
+      <strong>Why this exists:</strong> repeated requests should become reusable interfaces. If people need a meeting just to figure out how to ask for something standard, the system is still broken.
+    </div>
+  </footer>
+</body>
+</html>
